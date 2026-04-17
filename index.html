@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>TKD DISPLAY</title>
+<style>
+body{margin:0;background:#000;color:white;font-family:Arial;text-align:center;}
+.container{display:flex;justify-content:space-between;align-items:center;height:100vh;padding:50px;}
+.score{font-size:120px;}
+.red{color:#ff3b3b;}
+.blue{color:#3b82ff;}
+.center{text-align:center;}
+.timer{font-size:80px;}
+.phase{font-size:40px;margin-bottom:20px;}
+</style>
+</head>
+<body>
+
+<div class="container">
+<div>
+<h1>RED</h1>
+<div id="s1" class="score red">0</div>
+</div>
+
+<div class="center">
+<div id="phase" class="phase">Round 1</div>
+<div id="timer" class="timer">01:30</div>
+</div>
+
+<div>
+<h1>BLUE</h1>
+<div id="s2" class="score blue">0</div>
+</div>
+</div>
+
+<script>
+let data = JSON.parse(localStorage.getItem("tkd")) || {
+ s1:0,s2:0,phase:"Round 1",time:90
+};
+
+function format(t){
+ let m=Math.floor(t/60);
+ let s=t%60;
+ return String(m).padStart(2,'0')+":"+String(s).padStart(2,'0');
+}
+
+function update(){
+ document.getElementById("s1").innerText=data.s1;
+ document.getElementById("s2").innerText=data.s2;
+ document.getElementById("phase").innerText=data.phase;
+ document.getElementById("timer").innerText=format(data.time);
+}
+
+setInterval(()=>{
+ data = JSON.parse(localStorage.getItem("tkd"));
+ if(data) update();
+},500);
+
+update();
+</script>
+
+</body>
+</html>
